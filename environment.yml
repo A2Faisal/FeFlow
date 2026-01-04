@@ -1,0 +1,19 @@
+name: sesame_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - gdal
+  - rasterio
+  - cartopy
+  - geopandas
+  - h5netcdf
+  - matplotlib
+  - numpy
+  - xarray
+  - netcdf4
+  - pip:
+      - --index-url https://test.pypi.org/simple/
+      - --extra-index-url https://pypi.org/simple
+      - sesame-iesd==0.1.9
