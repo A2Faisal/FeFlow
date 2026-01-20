@@ -94,10 +94,32 @@ conda activate feflow
 python -c "import xarray, geopandas, networkx, sesame;  print('Installation successful')"
 ```
 
+## Demo
+
+A lightweight demo is provided to allow rapid verification of correct installation and execution without running the full computational workflow.
+
+The demo script is located in the `demo/` directory and uses a reduced dataset packaged specifically for this purpose.
+
+### Running the demo
+
+From the repository root, run:
+
+```bash
+conda activate feflow
+python demo/iron_demo.py
+```
+### Expected output
+NetCDF file, plots and maps are written to:
+```bash
+demo/output/
+```
+
 ## Notes
 
 - All files required to reproduce the figures and results in the manuscript are included.  
 - Python and Jupyter are required to run the notebooks.
+- The demo uses only files contained in `demo/data/`.
+- The demo completes in approximately 1 to 10 minutes on a normal desktop computer.
 
 ## Contact
 For questions or inquiries about this project, please contact [abdullah-al.faisal@mail.mcgill.ca](mailto:abdullah-al.faisal@mail.mcgill.ca) or [maxwell.kaye@mail.mcgill.ca](mailto:maxwell.kaye@mail.mcgill.ca).

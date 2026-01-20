@@ -10,3 +10,6 @@ __pycache__/
 
 # Specific notebook backups
 src/L.T.FeFlow.2016.backup..nc.ipynb
+
+# Auto generated file
+mass_displacement.nc
