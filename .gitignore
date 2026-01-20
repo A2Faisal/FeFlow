@@ -1,3 +1,12 @@
-L.T.FeFlow.2016.backup..nc.ipynb
-__pycache__
+# macOS
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Specific notebook backups
+src/L.T.FeFlow.2016.backup..nc.ipynb
