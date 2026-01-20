@@ -36,10 +36,13 @@ Key dependencies include:
 - pandas
 - scipy
 - geopandas
+- shapely
+- pyproj
 - rasterio
 - cartopy
 - xarray
 - sesame-iesd
+- networkx
 
 Exact versions are resolved automatically during environment creation.
 
