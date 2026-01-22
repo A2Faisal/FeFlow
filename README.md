@@ -80,10 +80,15 @@ git clone https://github.com/A2Faisal/FeFlow.git
 cd FeFlow
 ```
 ### Step 2. Pull Git LFS managed files
+If the code does not work, then
 ```bash
 git lfs pull
 ```
 This step is required to download all large data files needed to run the workflows. If this step is skipped, the software will run with missing inputs and produce errors.
+
+Note: If Git LFS is correctly installed prior to cloning, large files may be downloaded automatically during git clone. Running git lfs pull ensures that all required LFS-tracked files are present.
+Typical download time: approximately 2–10 minutes, depending on internet speed.
+Total repository size (including Git LFS files): approximately 3.9 GiB.
 
 ### Step 3. Create the Conda environment
 ```bash
