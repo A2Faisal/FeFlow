@@ -11,7 +11,8 @@ An executable and reproducible version of the analysis is provided via a Code Oc
 - **data/output/** – Cleaned and formatted datasets ready for analysis  
 - **data/netcdf/** – Final outputs in NetCDF format  
 - **data/plot/** – Generated plots and figures  
-- **data/atlas/** – Selected SESAME Human-Earth Atlas (Faisal et al., 2025) datasets used in this study  
+- **data/atlas/** – Selected SESAME Human-Earth Atlas ([Faisal et al., 2025](https://www.nature.com/articles/s41597-025-05087-5)) datasets used in this study
+- **demo/** – Lightweight demo workflow, including a reduced dataset, demo script, and example outputs for rapid verification of installation and execution
 
 ## Usage
 
