@@ -51,7 +51,6 @@ for time in years:
 
 merged_ds = xr.merge(dataset_list)
 merged_ds.to_netcdf(output_path / "L.iron_ore.2021-2022.a.nc")
-print(f"A netCDF file is saved to {output_path / "L.iron_ore.2021-2022.a.nc"}")
 print(merged_ds)
 
 print("--------------------------------------------------------------------------")
@@ -104,8 +103,6 @@ ssm.plot_map(dataset=net_flux_ds,
             output_dir=output_path, 
             filename="Net_Fe_Flux_ex_2_end.pdf"
             )
-
-print(f"A map is saved to {output_path / "Net_Fe_Flux_ex_2_end.pdf"}")
 
 print("--------------------------------------------------------------------------")
 
