@@ -129,6 +129,4 @@ for year in year_list:
     metrics_regional = fn.regional_trade_comparison(x_log=True, y_log=True, title="Recorded vs Modelled Trade", x_label="Recorded Trade (log10)", y_label="Modelled Trade (log 10)", fontsize=16, xmax=9, ymax=9, rm_outliers=False, output_dir=output_path, filename=f"regional_trade_s1_{year}.pdf")
     fn.plot_network_map(title="S1: Fe Extraction to Production (Top 1500 Edges for Demo Run)", radius=3, color="darkblue", bins=[1, 15, 30, 60, 100, np.inf], labels=['0–15', '15–30', '30–60', '60–100', '>100'], num_edges=1500, edge_alpha=0.6, edge_cmap="magma", steps=20, output_dir=output_path, filename=f"network_map_s1_{year}.png")
 
-print(f"A plot is saved to {output_path / "bilateral_trade_s1_2016.pdf"}")
-print(f"A plot is saved to {output_path / "regional_trade_s1_2016.pdf"}")
-print(f"A demo map is saved to {output_path / "network_map_s1_2016.png"}")
+print(f"Plots and map are saved to {output_path}")
