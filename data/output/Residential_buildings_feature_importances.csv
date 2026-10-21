@@ -1,0 +1,13 @@
+Feature,Importance,Income_Class
+res_builtup_vol,0.521074283380324,L
+population_count,0.32412782736712403,L
+nighttime_light,0.15479788925255197,L
+res_builtup_vol,0.8957382695844973,LM
+nighttime_light,0.07223578545311699,LM
+population_count,0.032025944962385644,LM
+population_count,0.5236216041030735,UM
+res_builtup_vol,0.3950882532388282,UM
+nighttime_light,0.08129014265809839,UM
+res_builtup_vol,0.5881521534287074,H
+population_count,0.3844231942388818,H
+nighttime_light,0.027424652332410746,H

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+~$*
+.ipynb_checkpoints/
+/data/raw/
+/data/plot/
+*.zip
+*.gdb/
+/data/output/cepii_iron_tariffs*.csv
+/data/netcdf/gravity_model_output_s2_2016.nc

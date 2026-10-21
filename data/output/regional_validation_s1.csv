@@ -1,0 +1,19 @@
+0,1,Trade,year
+"{'R2': np.float64(0.9691969843404571), 'RMSLE': np.float64(0.11413557032848816), 'MALE': np.float64(0.0558728848206993), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2008
+"{'R2': np.float64(0.9502925693512662), 'RMSLE': np.float64(0.12250771030738355), 'MALE': np.float64(0.07177710394625958), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2008
+"{'R2': np.float64(0.9711422766093747), 'RMSLE': np.float64(0.11578017251161198), 'MALE': np.float64(0.06041860137861299), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2009
+"{'R2': np.float64(0.9573850512595031), 'RMSLE': np.float64(0.12543340111979), 'MALE': np.float64(0.09694470871383398), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2009
+"{'R2': np.float64(0.9734215081800369), 'RMSLE': np.float64(0.11330757962523055), 'MALE': np.float64(0.05719200323407403), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2010
+"{'R2': np.float64(0.9532070595063855), 'RMSLE': np.float64(0.1241817523446457), 'MALE': np.float64(0.08032560676665312), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2010
+"{'R2': np.float64(0.9718091594684358), 'RMSLE': np.float64(0.11292577170370621), 'MALE': np.float64(0.06091817340235961), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2011
+"{'R2': np.float64(0.9554793047724405), 'RMSLE': np.float64(0.1258426334619441), 'MALE': np.float64(0.07920498125146924), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2011
+"{'R2': np.float64(0.9709449153222344), 'RMSLE': np.float64(0.11667853093317951), 'MALE': np.float64(0.06892817551636599), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2012
+"{'R2': np.float64(0.9544909021606856), 'RMSLE': np.float64(0.1368243205176365), 'MALE': np.float64(0.0722595249585698), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2012
+"{'R2': np.float64(0.9729041425154368), 'RMSLE': np.float64(0.11815781106939606), 'MALE': np.float64(0.06877044081293349), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2013
+"{'R2': np.float64(0.9571427178770338), 'RMSLE': np.float64(0.13450477603322558), 'MALE': np.float64(0.07014227544533957), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2013
+"{'R2': np.float64(0.9735127758575974), 'RMSLE': np.float64(0.12052266326656735), 'MALE': np.float64(0.07140559769724719), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2014
+"{'R2': np.float64(0.9584368384129819), 'RMSLE': np.float64(0.12701420386227327), 'MALE': np.float64(0.05413460140552573), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2014
+"{'R2': np.float64(0.9735716530906496), 'RMSLE': np.float64(0.1211139299446941), 'MALE': np.float64(0.07603356393556471), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2015
+"{'R2': np.float64(0.9579096549475119), 'RMSLE': np.float64(0.12568649602782578), 'MALE': np.float64(0.060283313386787274), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2015
+"{'R2': np.float64(0.9723885031928846), 'RMSLE': np.float64(0.11852943912752083), 'MALE': np.float64(0.08357977065686573), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,exports,2016
+"{'R2': np.float64(0.9546127370684094), 'RMSLE': np.float64(0.1316150488299778), 'MALE': np.float64(0.06998943092928211), 'RMSE': nan, 'MeanError': nan, 'n_points': 32}",,imports,2016

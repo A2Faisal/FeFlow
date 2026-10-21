@@ -1,0 +1,11 @@
+quantity,modelled,observed,note,deviation_pct
+Crude steel (Mt steel),1640.526636115,1882.0,IMAGE 2020 runs below observed,-12.8
+Crude steel (Mt Fe),1598.0534015059827,1833.2750199999996,,-12.8
+Ore required,1247.6424616964416,1130.0,from the Stage 1 balance,10.4
+Pre-consumer scrap used,191.7664081807179,190.0,all prompt scrap is used,0.9
+Post-consumer scrap used,158.6445316288232,260.0,the swing term,-39.0
+End-of-life arisings,514.2586423565957,430.0,Weibull cohort model,19.6
+Uncollected post-consumer,161.707225186404,170.0,430 - 260,-4.9
+Finished steel,1406.2869933252643,,crude x phi,
+End-use inflow,1406.2869933252646,,MISO2 2016 observed 1294,
+Ore share of supply,0.7807263890685262,,"IMAGE secondary split, unrecalibrated",

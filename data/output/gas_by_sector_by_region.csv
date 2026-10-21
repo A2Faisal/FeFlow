@@ -1,0 +1,477 @@
+Year,Aggregate_Region,broader_sector,flow
+2000,Africa,build_infra,11.270905613284746
+2000,Africa,machinery_stat,3.1738602762788837
+2000,Africa,machinery_trans,3.0752152819204914
+2000,Africa,short_lived_products,1.875111856918811
+2000,Eastern Asia,build_infra,126.55609412624636
+2000,Eastern Asia,machinery_stat,33.95167541193865
+2000,Eastern Asia,machinery_trans,31.704668841020712
+2000,Eastern Asia,short_lived_products,13.175964998562751
+2000,Europe,build_infra,95.85796486149988
+2000,Europe,machinery_stat,30.252954794778567
+2000,Europe,machinery_trans,43.688905637284336
+2000,Europe,short_lived_products,18.962240763582983
+2000,Latin America and Caribbean,build_infra,30.52182507366847
+2000,Latin America and Caribbean,machinery_stat,6.389363095550193
+2000,Latin America and Caribbean,machinery_trans,9.490005909023871
+2000,Latin America and Caribbean,short_lived_products,5.304361981897747
+2000,Northern America,build_infra,70.37334126993366
+2000,Northern America,machinery_stat,19.5282082160289
+2000,Northern America,machinery_trans,30.686640757411755
+2000,Northern America,short_lived_products,8.52784956115586
+2000,Oceania,build_infra,4.399000248783962
+2000,Oceania,machinery_stat,1.3767258236740019
+2000,Oceania,machinery_trans,1.5578080600304873
+2000,Oceania,short_lived_products,0.8613105031792191
+2000,Rest of Asia,build_infra,42.778963269021304
+2000,Rest of Asia,machinery_stat,15.819934016224877
+2000,Rest of Asia,machinery_trans,21.056074333164368
+2000,Rest of Asia,short_lived_products,8.73223894423971
+2001,Africa,build_infra,12.990382692766579
+2001,Africa,machinery_stat,3.658992670440641
+2001,Africa,machinery_trans,3.5514695732378323
+2001,Africa,short_lived_products,2.1661503665861153
+2001,Eastern Asia,build_infra,136.04536341968927
+2001,Eastern Asia,machinery_stat,35.704825827705065
+2001,Eastern Asia,machinery_trans,33.20595943092184
+2001,Eastern Asia,short_lived_products,14.253187283771192
+2001,Europe,build_infra,95.96244010002606
+2001,Europe,machinery_stat,30.454563639024336
+2001,Europe,machinery_trans,44.202717483617306
+2001,Europe,short_lived_products,19.105710025713925
+2001,Latin America and Caribbean,build_infra,33.01568616660648
+2001,Latin America and Caribbean,machinery_stat,6.796964300624204
+2001,Latin America and Caribbean,machinery_trans,10.091256468110725
+2001,Latin America and Caribbean,short_lived_products,5.6516337935893475
+2001,Northern America,build_infra,59.63500807382307
+2001,Northern America,machinery_stat,16.534949213313613
+2001,Northern America,machinery_trans,25.987138078898887
+2001,Northern America,short_lived_products,7.2247551797751175
+2001,Oceania,build_infra,4.638619624894171
+2001,Oceania,machinery_stat,1.4526143637197961
+2001,Oceania,machinery_trans,1.6369952547318793
+2001,Oceania,short_lived_products,0.9068385871950572
+2001,Rest of Asia,build_infra,45.42174767777098
+2001,Rest of Asia,machinery_stat,15.623158988269303
+2001,Rest of Asia,machinery_trans,19.629695264939496
+2001,Rest of Asia,short_lived_products,8.817972377146317
+2002,Africa,build_infra,13.693514071576859
+2002,Africa,machinery_stat,3.856275346288246
+2002,Africa,machinery_trans,3.7405225441724532
+2002,Africa,short_lived_products,2.2814215371955653
+2002,Eastern Asia,build_infra,155.82493752753092
+2002,Eastern Asia,machinery_stat,40.19043359507755
+2002,Eastern Asia,machinery_trans,37.3570976707317
+2002,Eastern Asia,short_lived_products,16.359089690024945
+2002,Europe,build_infra,92.72161384518006
+2002,Europe,machinery_stat,28.78082247379625
+2002,Europe,machinery_trans,41.541436208444935
+2002,Europe,short_lived_products,18.315460503978315
+2002,Latin America and Caribbean,build_infra,32.33734104324615
+2002,Latin America and Caribbean,machinery_stat,6.646913947893754
+2002,Latin America and Caribbean,machinery_trans,9.792083712209024
+2002,Latin America and Caribbean,short_lived_products,5.513273781047988
+2002,Northern America,build_infra,63.72920309482653
+2002,Northern America,machinery_stat,17.691199900270053
+2002,Northern America,machinery_trans,27.79583645378845
+2002,Northern America,short_lived_products,7.722576511771389
+2002,Oceania,build_infra,5.024269695348609
+2002,Oceania,machinery_stat,1.5680542196340788
+2002,Oceania,machinery_trans,1.814110387005876
+2002,Oceania,short_lived_products,0.9919193143830348
+2002,Rest of Asia,build_infra,50.527471403456616
+2002,Rest of Asia,machinery_stat,17.45894382683761
+2002,Rest of Asia,machinery_trans,21.741883728740017
+2002,Rest of Asia,short_lived_products,9.789524835143665
+2003,Africa,build_infra,14.376503277436726
+2003,Africa,machinery_stat,4.0617094850102715
+2003,Africa,machinery_trans,3.9516567622645393
+2003,Africa,short_lived_products,2.410860166061505
+2003,Eastern Asia,build_infra,185.20389380866155
+2003,Eastern Asia,machinery_stat,47.221659535630394
+2003,Eastern Asia,machinery_trans,43.74982375411008
+2003,Eastern Asia,short_lived_products,19.305448568572352
+2003,Europe,build_infra,96.18513009112088
+2003,Europe,machinery_stat,30.18858313565423
+2003,Europe,machinery_trans,43.66283574279049
+2003,Europe,short_lived_products,19.17376586001678
+2003,Latin America and Caribbean,build_infra,31.029742397740605
+2003,Latin America and Caribbean,machinery_stat,6.4131035162218035
+2003,Latin America and Caribbean,machinery_trans,9.409198035021
+2003,Latin America and Caribbean,short_lived_products,5.255781861888315
+2003,Northern America,build_infra,61.377957158231396
+2003,Northern America,machinery_stat,17.01713100658116
+2003,Northern America,machinery_trans,26.753298573853822
+2003,Northern America,short_lived_products,7.43887107572929
+2003,Oceania,build_infra,5.770529142823965
+2003,Oceania,machinery_stat,1.800066439014465
+2003,Oceania,machinery_trans,2.092765928750913
+2003,Oceania,short_lived_products,1.1414716556245188
+2003,Rest of Asia,build_infra,53.51663647689546
+2003,Rest of Asia,machinery_stat,18.62243266720911
+2003,Rest of Asia,machinery_trans,23.307052653249244
+2003,Rest of Asia,short_lived_products,10.345850638440897
+2004,Africa,build_infra,14.97587174993613
+2004,Africa,machinery_stat,4.238895227449024
+2004,Africa,machinery_trans,4.122039017918688
+2004,Africa,short_lived_products,2.5153338693083187
+2004,Eastern Asia,build_infra,196.42034155315525
+2004,Eastern Asia,machinery_stat,49.71828601218441
+2004,Eastern Asia,machinery_trans,45.88210853545641
+2004,Eastern Asia,short_lived_products,20.51637015633611
+2004,Europe,build_infra,102.77352045788916
+2004,Europe,machinery_stat,32.542900857478514
+2004,Europe,machinery_trans,47.20045957133012
+2004,Europe,short_lived_products,20.687505913769936
+2004,Latin America and Caribbean,build_infra,32.41564662933109
+2004,Latin America and Caribbean,machinery_stat,6.8495051329105
+2004,Latin America and Caribbean,machinery_trans,10.017432188540626
+2004,Latin America and Caribbean,short_lived_products,5.472391481609035
+2004,Northern America,build_infra,72.4500280598492
+2004,Northern America,machinery_stat,20.124957253488795
+2004,Northern America,machinery_trans,31.62035331920712
+2004,Northern America,short_lived_products,8.782586166221867
+2004,Oceania,build_infra,5.8279878493413655
+2004,Oceania,machinery_stat,1.8081944777163368
+2004,Oceania,machinery_trans,2.1875827243285886
+2004,Oceania,short_lived_products,1.1701984682918585
+2004,Rest of Asia,build_infra,60.735712971731985
+2004,Rest of Asia,machinery_stat,21.070473706039227
+2004,Rest of Asia,machinery_trans,26.279183987281506
+2004,Rest of Asia,short_lived_products,11.696436590719681
+2005,Africa,build_infra,17.070312569186676
+2005,Africa,machinery_stat,4.800670666547505
+2005,Africa,machinery_trans,4.6575278944235485
+2005,Africa,short_lived_products,2.841783944359226
+2005,Eastern Asia,build_infra,231.90018923933343
+2005,Eastern Asia,machinery_stat,57.97516914663302
+2005,Eastern Asia,machinery_trans,53.30445609447507
+2005,Eastern Asia,short_lived_products,24.045731955155578
+2005,Europe,build_infra,101.14219606935566
+2005,Europe,machinery_stat,32.301259835976126
+2005,Europe,machinery_trans,46.67960448622084
+2005,Europe,short_lived_products,20.497990756842693
+2005,Latin America and Caribbean,build_infra,35.19601343637249
+2005,Latin America and Caribbean,machinery_stat,7.366458030879728
+2005,Latin America and Caribbean,machinery_trans,10.997821314386456
+2005,Latin America and Caribbean,short_lived_products,5.958298591370812
+2005,Northern America,build_infra,69.15176503698547
+2005,Northern America,machinery_stat,19.154975496265685
+2005,Northern America,machinery_trans,30.125607752547374
+2005,Northern America,short_lived_products,8.380571430575433
+2005,Oceania,build_infra,6.144197270965002
+2005,Oceania,machinery_stat,1.9000291814696135
+2005,Oceania,machinery_trans,2.3536644863987513
+2005,Oceania,short_lived_products,1.244819702726524
+2005,Rest of Asia,build_infra,70.17260514070001
+2005,Rest of Asia,machinery_stat,25.074697486167572
+2005,Rest of Asia,machinery_trans,32.82216450503012
+2005,Rest of Asia,short_lived_products,14.061685767431271
+2006,Africa,build_infra,19.952606926035823
+2006,Africa,machinery_stat,5.645124927394927
+2006,Africa,machinery_trans,5.509207353451943
+2006,Africa,short_lived_products,3.364016527528388
+2006,Eastern Asia,build_infra,245.91251708740063
+2006,Eastern Asia,machinery_stat,61.33891740073334
+2006,Eastern Asia,machinery_trans,56.2428449998415
+2006,Eastern Asia,short_lived_products,25.55510565667064
+2006,Europe,build_infra,115.86921007292808
+2006,Europe,machinery_stat,36.778389864741776
+2006,Europe,machinery_trans,52.887161875567564
+2006,Europe,short_lived_products,23.451950036311157
+2006,Latin America and Caribbean,build_infra,37.66693394096911
+2006,Latin America and Caribbean,machinery_stat,7.91866184188014
+2006,Latin America and Caribbean,machinery_trans,11.879654627504594
+2006,Latin America and Caribbean,short_lived_products,6.351663290047352
+2006,Northern America,build_infra,77.25634686914624
+2006,Northern America,machinery_stat,21.452183299415786
+2006,Northern America,machinery_trans,33.706457934646224
+2006,Northern America,short_lived_products,9.363715272565136
+2006,Oceania,build_infra,5.9817223990558865
+2006,Oceania,machinery_stat,1.8479982230100407
+2006,Oceania,machinery_trans,2.305151182211671
+2006,Oceania,short_lived_products,1.2151435883680697
+2006,Rest of Asia,build_infra,75.16985811294059
+2006,Rest of Asia,machinery_stat,26.83298771141428
+2006,Rest of Asia,machinery_trans,35.34081356121935
+2006,Rest of Asia,short_lived_products,15.058956321798572
+2007,Africa,build_infra,20.78219692377998
+2007,Africa,machinery_stat,5.870592925798071
+2007,Africa,machinery_trans,5.720166456933739
+2007,Africa,short_lived_products,3.4923395127381442
+2007,Eastern Asia,build_infra,272.77299201308864
+2007,Eastern Asia,machinery_stat,67.6400039525059
+2007,Eastern Asia,machinery_trans,62.10434819383128
+2007,Eastern Asia,short_lived_products,28.203784720498824
+2007,Europe,build_infra,124.56111353774801
+2007,Europe,machinery_stat,40.36246343759703
+2007,Europe,machinery_trans,58.31613320337534
+2007,Europe,short_lived_products,25.67175219317821
+2007,Latin America and Caribbean,build_infra,39.78963609322766
+2007,Latin America and Caribbean,machinery_stat,8.467125136842052
+2007,Latin America and Caribbean,machinery_trans,12.377820922688432
+2007,Latin America and Caribbean,short_lived_products,6.735488552922494
+2007,Northern America,build_infra,69.32423265291924
+2007,Northern America,machinery_stat,19.260669551511516
+2007,Northern America,machinery_trans,30.254925561770182
+2007,Northern America,short_lived_products,8.401573540372336
+2007,Oceania,build_infra,6.296842232900313
+2007,Oceania,machinery_stat,1.9451973902635125
+2007,Oceania,machinery_trans,2.4278134722263363
+2007,Oceania,short_lived_products,1.279449929987152
+2007,Rest of Asia,build_infra,88.7778404954365
+2007,Rest of Asia,machinery_stat,31.411943138719856
+2007,Rest of Asia,machinery_trans,40.97443379866793
+2007,Rest of Asia,short_lived_products,17.59206305787644
+2008,Africa,build_infra,23.19381921598375
+2008,Africa,machinery_stat,6.521052424885173
+2008,Africa,machinery_trans,6.328734213215736
+2008,Africa,short_lived_products,3.8626632690233347
+2008,Eastern Asia,build_infra,284.4811622139591
+2008,Eastern Asia,machinery_stat,70.23276325410808
+2008,Eastern Asia,machinery_trans,64.48535897420876
+2008,Eastern Asia,short_lived_products,29.259030153539364
+2008,Europe,build_infra,111.34996087474183
+2008,Europe,machinery_stat,36.595165233074724
+2008,Europe,machinery_trans,52.45794334285498
+2008,Europe,short_lived_products,23.20946014742059
+2008,Latin America and Caribbean,build_infra,42.033573364272286
+2008,Latin America and Caribbean,machinery_stat,8.994017960068906
+2008,Latin America and Caribbean,machinery_trans,13.130204133987483
+2008,Latin America and Caribbean,short_lived_products,7.166242433191547
+2008,Northern America,build_infra,62.48827447090112
+2008,Northern America,machinery_stat,17.329587643393268
+2008,Northern America,machinery_trans,27.238018312436054
+2008,Northern America,short_lived_products,7.570971285619213
+2008,Oceania,build_infra,6.516471602485669
+2008,Oceania,machinery_stat,2.012844231565927
+2008,Oceania,machinery_trans,2.513727774335875
+2008,Oceania,short_lived_products,1.3243617211025924
+2008,Rest of Asia,build_infra,94.0843908811326
+2008,Rest of Asia,machinery_stat,32.56729827081555
+2008,Rest of Asia,machinery_trans,41.9037662734478
+2008,Rest of Asia,short_lived_products,18.347908187198197
+2009,Africa,build_infra,26.00941212784083
+2009,Africa,machinery_stat,7.098811107899477
+2009,Africa,machinery_trans,6.961445238624641
+2009,Africa,short_lived_products,4.348762599902823
+2009,Eastern Asia,build_infra,338.6567116651873
+2009,Eastern Asia,machinery_stat,75.97614896400927
+2009,Eastern Asia,machinery_trans,69.75729295084918
+2009,Eastern Asia,short_lived_products,32.37533841740462
+2009,Europe,build_infra,73.34831517529679
+2009,Europe,machinery_stat,24.000508566133167
+2009,Europe,machinery_trans,34.47493788729948
+2009,Europe,short_lived_products,14.808405291711086
+2009,Latin America and Caribbean,build_infra,30.875310288676996
+2009,Latin America and Caribbean,machinery_stat,6.339416983889631
+2009,Latin America and Caribbean,machinery_trans,9.05824929018268
+2009,Latin America and Caribbean,short_lived_products,5.310098615154984
+2009,Northern America,build_infra,38.604829077046254
+2009,Northern America,machinery_stat,11.448631190662898
+2009,Northern America,machinery_trans,16.916118276067955
+2009,Northern America,short_lived_products,4.941850294977067
+2009,Oceania,build_infra,4.696422299774489
+2009,Oceania,machinery_stat,1.5499903677474514
+2009,Oceania,machinery_trans,1.8263409605252356
+2009,Oceania,short_lived_products,1.0399708957726967
+2009,Rest of Asia,build_infra,87.87288792804253
+2009,Rest of Asia,machinery_stat,30.192380193517334
+2009,Rest of Asia,machinery_trans,40.77510046969055
+2009,Rest of Asia,short_lived_products,17.63415953161315
+2010,Africa,build_infra,27.085125338614453
+2010,Africa,machinery_stat,7.51219162560981
+2010,Africa,machinery_trans,7.138570154182479
+2010,Africa,short_lived_products,4.554034382101228
+2010,Eastern Asia,build_infra,368.18254273048836
+2010,Eastern Asia,machinery_stat,84.6223580217316
+2010,Eastern Asia,machinery_trans,78.04307454018235
+2010,Eastern Asia,short_lived_products,36.04800076848746
+2010,Europe,build_infra,88.17052025621277
+2010,Europe,machinery_stat,30.067219666717026
+2010,Europe,machinery_trans,42.818076162325625
+2010,Europe,short_lived_products,18.581688950609742
+2010,Latin America and Caribbean,build_infra,40.56788354661185
+2010,Latin America and Caribbean,machinery_stat,8.500152577057994
+2010,Latin America and Caribbean,machinery_trans,11.694939894163534
+2010,Latin America and Caribbean,short_lived_products,7.070753965735507
+2010,Northern America,build_infra,51.483827827331666
+2010,Northern America,machinery_stat,15.298916876524592
+2010,Northern America,machinery_trans,22.428294191228343
+2010,Northern America,short_lived_products,6.630977918158016
+2010,Oceania,build_infra,6.0378046949914115
+2010,Oceania,machinery_stat,2.029924600241481
+2010,Oceania,machinery_trans,2.3565534640850814
+2010,Oceania,short_lived_products,1.364848007170378
+2010,Rest of Asia,build_infra,97.1671481767864
+2010,Rest of Asia,machinery_stat,34.3121025594686
+2010,Rest of Asia,machinery_trans,45.83396300022479
+2010,Rest of Asia,short_lived_products,19.94204402245677
+2011,Africa,build_infra,27.224859243232572
+2011,Africa,machinery_stat,7.804240218424169
+2011,Africa,machinery_trans,7.380010659403554
+2011,Africa,short_lived_products,4.7921592403051
+2011,Eastern Asia,build_infra,393.67292175927827
+2011,Eastern Asia,machinery_stat,90.86868517755829
+2011,Eastern Asia,machinery_trans,83.72053870045228
+2011,Eastern Asia,short_lived_products,39.03666651706466
+2011,Europe,build_infra,91.89828929036156
+2011,Europe,machinery_stat,32.722428579305344
+2011,Europe,machinery_trans,45.42353865597464
+2011,Europe,short_lived_products,20.151852728450137
+2011,Latin America and Caribbean,build_infra,45.155882227516095
+2011,Latin America and Caribbean,machinery_stat,9.658529827814636
+2011,Latin America and Caribbean,machinery_trans,13.078805212290979
+2011,Latin America and Caribbean,short_lived_products,7.750297751014601
+2011,Northern America,build_infra,55.246252172377254
+2011,Northern America,machinery_stat,17.331650847690796
+2011,Northern America,machinery_trans,24.745448363830093
+2011,Northern America,short_lived_products,7.429340768813497
+2011,Oceania,build_infra,6.310453635751703
+2011,Oceania,machinery_stat,2.1441319535955614
+2011,Oceania,machinery_trans,2.449714474580952
+2011,Oceania,short_lived_products,1.4224777680994043
+2011,Rest of Asia,build_infra,98.97471111986677
+2011,Rest of Asia,machinery_stat,36.43851166948823
+2011,Rest of Asia,machinery_trans,48.29244189522929
+2011,Rest of Asia,short_lived_products,20.957879742913637
+2012,Africa,build_infra,28.025425875393555
+2012,Africa,machinery_stat,8.038150772670907
+2012,Africa,machinery_trans,7.593504842073664
+2012,Africa,short_lived_products,4.9500860116751575
+2012,Eastern Asia,build_infra,403.766330718211
+2012,Eastern Asia,machinery_stat,92.67642326530819
+2012,Eastern Asia,machinery_trans,85.14956221013904
+2012,Eastern Asia,short_lived_products,39.89293138595922
+2012,Europe,build_infra,79.26064445547127
+2012,Europe,machinery_stat,29.454054980917824
+2012,Europe,machinery_trans,41.39295104111738
+2012,Europe,short_lived_products,17.931021024428922
+2012,Latin America and Caribbean,build_infra,46.337860841453406
+2012,Latin America and Caribbean,machinery_stat,9.70443430614715
+2012,Latin America and Caribbean,machinery_trans,13.333655934957282
+2012,Latin America and Caribbean,short_lived_products,8.076111899081825
+2012,Northern America,build_infra,58.83512684157212
+2012,Northern America,machinery_stat,18.45854530358981
+2012,Northern America,machinery_trans,26.30127863045751
+2012,Northern America,short_lived_products,7.917692977740892
+2012,Oceania,build_infra,6.636875583456101
+2012,Oceania,machinery_stat,2.2795006677563077
+2012,Oceania,machinery_trans,2.5993944866148886
+2012,Oceania,short_lived_products,1.5160170651182077
+2012,Rest of Asia,build_infra,106.87524315647477
+2012,Rest of Asia,machinery_stat,38.86922330024965
+2012,Rest of Asia,machinery_trans,50.83472346869037
+2012,Rest of Asia,short_lived_products,22.498754508202122
+2013,Africa,build_infra,29.428487314014966
+2013,Africa,machinery_stat,8.512791921056802
+2013,Africa,machinery_trans,8.016659905748412
+2013,Africa,short_lived_products,5.2650060596643975
+2013,Eastern Asia,build_infra,450.641286387518
+2013,Eastern Asia,machinery_stat,101.7036751355655
+2013,Eastern Asia,machinery_trans,93.10051937786344
+2013,Eastern Asia,short_lived_products,44.027208354109746
+2013,Europe,build_infra,76.15012031537798
+2013,Europe,machinery_stat,28.580031296987478
+2013,Europe,machinery_trans,40.18842365043792
+2013,Europe,short_lived_products,17.451770538947148
+2013,Latin America and Caribbean,build_infra,46.240652150114826
+2013,Latin America and Caribbean,machinery_stat,9.832884043148066
+2013,Latin America and Caribbean,machinery_trans,13.26131066292329
+2013,Latin America and Caribbean,short_lived_products,8.199353052400138
+2013,Northern America,build_infra,58.94051988346127
+2013,Northern America,machinery_stat,18.657736521284622
+2013,Northern America,machinery_trans,26.41504844077664
+2013,Northern America,short_lived_products,7.977484834307865
+2013,Oceania,build_infra,5.859585348750999
+2013,Oceania,machinery_stat,2.0223879820330986
+2013,Oceania,machinery_trans,2.3291928060368314
+2013,Oceania,short_lived_products,1.3501964296008109
+2013,Rest of Asia,build_infra,108.65193306831071
+2013,Rest of Asia,machinery_stat,39.87976448765384
+2013,Rest of Asia,machinery_trans,52.13287270639623
+2013,Rest of Asia,short_lived_products,23.09038875894011
+2014,Africa,build_infra,30.138493949412265
+2014,Africa,machinery_stat,8.698140016921188
+2014,Africa,machinery_trans,8.157312638082919
+2014,Africa,short_lived_products,5.357174782583464
+2014,Eastern Asia,build_infra,441.1245277541277
+2014,Eastern Asia,machinery_stat,100.65773645042911
+2014,Eastern Asia,machinery_trans,92.1849981487415
+2014,Eastern Asia,short_lived_products,43.24086270857823
+2014,Europe,build_infra,82.39109954321961
+2014,Europe,machinery_stat,30.083405899500235
+2014,Europe,machinery_trans,42.21573407821296
+2014,Europe,short_lived_products,18.572933570877513
+2014,Latin America and Caribbean,build_infra,43.85821479230688
+2014,Latin America and Caribbean,machinery_stat,9.362163037918961
+2014,Latin America and Caribbean,machinery_trans,12.618650886768476
+2014,Latin America and Caribbean,short_lived_products,7.80525477077198
+2014,Northern America,build_infra,64.76478785142636
+2014,Northern America,machinery_stat,20.62704586833021
+2014,Northern America,machinery_trans,29.05220312980991
+2014,Northern America,short_lived_products,8.812927282080187
+2014,Oceania,build_infra,5.906508609625374
+2014,Oceania,machinery_stat,2.0484487556991704
+2014,Oceania,machinery_trans,2.35376750791068
+2014,Oceania,short_lived_products,1.3630277749988209
+2014,Rest of Asia,build_infra,113.7967775005652
+2014,Rest of Asia,machinery_stat,41.37116362281739
+2014,Rest of Asia,machinery_trans,53.52109908252159
+2014,Rest of Asia,short_lived_products,23.9268899994792
+2015,Africa,build_infra,29.430195780949468
+2015,Africa,machinery_stat,8.492412061182055
+2015,Africa,machinery_trans,7.962288544765354
+2015,Africa,short_lived_products,5.22927995648608
+2015,Eastern Asia,build_infra,409.69201184903284
+2015,Eastern Asia,machinery_stat,93.41103768831378
+2015,Eastern Asia,machinery_trans,85.54252184540834
+2015,Eastern Asia,short_lived_products,40.12144729258604
+2015,Europe,build_infra,83.76182582624092
+2015,Europe,machinery_stat,29.810072504281365
+2015,Europe,machinery_trans,41.344172075125215
+2015,Europe,short_lived_products,18.49385159999739
+2015,Latin America and Caribbean,build_infra,41.12673945116395
+2015,Latin America and Caribbean,machinery_stat,8.698513749025935
+2015,Latin America and Caribbean,machinery_trans,11.917105236633887
+2015,Latin America and Caribbean,short_lived_products,7.250671994428895
+2015,Northern America,build_infra,58.11765142188814
+2015,Northern America,machinery_stat,18.541012427442062
+2015,Northern America,machinery_trans,26.095799265647635
+2015,Northern America,short_lived_products,7.905229169043372
+2015,Oceania,build_infra,6.0207719379890605
+2015,Oceania,machinery_stat,2.0890290133268232
+2015,Oceania,machinery_trans,2.4048738039938913
+2015,Oceania,short_lived_products,1.3913455318339443
+2015,Rest of Asia,build_infra,120.70086119562714
+2015,Rest of Asia,machinery_stat,44.15247677549448
+2015,Rest of Asia,machinery_trans,57.520338093423604
+2015,Rest of Asia,short_lived_products,25.484801262720012
+2016,Africa,build_infra,28.654005438129566
+2016,Africa,machinery_stat,8.24062525604452
+2016,Africa,machinery_trans,7.6887160367169205
+2016,Africa,short_lived_products,5.052414013334731
+2016,Eastern Asia,build_infra,412.5479809467506
+2016,Eastern Asia,machinery_stat,93.94404527961547
+2016,Eastern Asia,machinery_trans,86.10108240903205
+2016,Eastern Asia,short_lived_products,40.41656282211483
+2016,Europe,build_infra,91.23799294494867
+2016,Europe,machinery_stat,32.03291545277004
+2016,Europe,machinery_trans,44.74441477753362
+2016,Europe,short_lived_products,19.752305913743204
+2016,Latin America and Caribbean,build_infra,40.88981057340999
+2016,Latin America and Caribbean,machinery_stat,8.52029924911757
+2016,Latin America and Caribbean,machinery_trans,11.949030606149904
+2016,Latin America and Caribbean,short_lived_products,7.215559777434272
+2016,Northern America,build_infra,61.01886585967501
+2016,Northern America,machinery_stat,19.438873677971664
+2016,Northern America,machinery_trans,27.372642262084685
+2016,Northern America,short_lived_products,8.299469617959911
+2016,Oceania,build_infra,5.849088061413861
+2016,Oceania,machinery_stat,2.028610961580758
+2016,Oceania,machinery_trans,2.3312827408207073
+2016,Oceania,short_lived_products,1.349914445272598
+2016,Rest of Asia,build_infra,127.61980646632067
+2016,Rest of Asia,machinery_stat,46.709060897374364
+2016,Rest of Asia,machinery_trans,60.59762036272838
+2016,Rest of Asia,short_lived_products,27.07258390187015

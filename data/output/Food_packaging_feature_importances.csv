@@ -1,0 +1,17 @@
+Feature,Importance,Income_Class
+population_count,0.2606942704341758,L
+urban_area_m2,0.2558742518048725,L
+total_buildup_vol_m3,0.2535558635733899,L
+nighttime_light,0.2298756141875618,L
+total_buildup_vol_m3,0.8344052112425733,LM
+population_count,0.08609447756185205,LM
+nighttime_light,0.052661098821712535,LM
+urban_area_m2,0.02683921237386222,LM
+total_buildup_vol_m3,0.7989982939469344,UM
+nighttime_light,0.11438627895683423,UM
+population_count,0.07011715710314348,UM
+urban_area_m2,0.016498269993087684,UM
+population_count,0.4520022421289328,H
+nighttime_light,0.40087343406274834,H
+urban_area_m2,0.08337615590703762,H
+total_buildup_vol_m3,0.06374816790128116,H

@@ -1,0 +1,12 @@
+parameter,value,provenance
+Fe content of steel,0.974 t Fe/t steel,derived from Harpprecht steel-type shares and grade Fe contents
+Fabrication yield phi,0.88,"calibrated, 1390/1580 Mt Fe, reconciled 2016 balance"
+GAS income response,"b 2.110, curvature c -0.0518","fitted, 4,366 country-years 1990-2016, R2 0.707"
+Implied elasticity,"1.23 at 5k, 0.89 at 130k USD",derived from the fit
+Weibull lifetime L,"52.8 yr [49.6, 55.0]",fitted on MISO2 EoL 1990-2016 at fixed k
+Weibull shape k,1.5 (MC 1.0-2.0),"IMPOSED, not fitted; aggregate fit prefers ~1.0, a constant hazard with age, not physical for construction steel"
+Recovery rate,0.6 rising to 0.65 by 2050,"calibrated 260/430 Mt Fe, reconciled 2016 balance; the ramp is a stated assumption"
+"Secondary share, 2020",0.215,"IMAGE (Harpprecht et al., 2025), used as reported, not recalibrated"
+Material efficiency,"0.8%/yr, SSP1 1.88%/yr","Schandl et al., verified"
+"Reserve base, high (flow basis)",231 Gt Fe,"Mohr et al. (2015), production-weighted grades"
+Income conversion k_r,0.425-0.737,"median per IMAGE region, SSP 2005 USD PPP over World Bank constant PPP"

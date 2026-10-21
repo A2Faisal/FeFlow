@@ -1,0 +1,6 @@
+SSP,Peak ore year,Peak ore (Mt Fe/yr),Ore 2100 / 2020,Scrap exceeds ore,"Exhaust, low URR","Exhaust, central URR","Exhaust, high URR",P(exhaust)
+SSP1,2026,1206,0.5,2075,2074,after 2100,after 2100,0.3
+SSP2,2066,1582,1.14,2088,2063,after 2100,after 2100,0.39
+SSP3,2029,1368,0.69,2071,2068,after 2100,after 2100,0.3
+SSP4,2030,1351,0.56,2069,2069,after 2100,after 2100,0.3
+SSP5,2076,2835,1.95,2100,2057,2088,after 2100,0.7

@@ -1,0 +1,24 @@
+name: sesame
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - xarray
+  - scipy
+  - networkx
+  - matplotlib
+  - cartopy
+  - geopandas
+  - fiona
+  - shapely
+  - pyproj
+  - rasterio
+  - h5netcdf
+  - netcdf4
+  - jupyter
+  - pip:
+      - sesame-iesd==1.0.0
+      - haversine
