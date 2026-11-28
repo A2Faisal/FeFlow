@@ -42,7 +42,7 @@ output_path = ROOT / "output"
 
 # ── EDIT THESE ──────────────────────────────────────────────────────────
 BILATERAL_CSV = data_dir / "iron_io_stage1_val.csv"
-CONTROLS_CSV  = data_dir / "gravity_controls_stage1_grouped_full.csv"
+CONTROLS_CSV  = data_dir / "gravity_controls_stage1_grouped_full_v2.csv"
 YEAR          = 2016    # same year used for both fit and check
 FLOW_COL      = "tonnes"
 DROP_DOMESTIC = False    # match fit_country_ppml_train's default training config
@@ -71,7 +71,7 @@ def _prepare_single_year(bilateral_csv, controls_csv, year, flow_col, drop_domes
         df["tariff"] = pd.to_numeric(df["tariff"], errors="coerce").fillna(0)
         df["log1p_tariff"] = np.log1p(df["tariff"].clip(lower=0))
 
-    df["dist_km"] = pd.to_numeric(df["dist_km"], errors="coerce").clip(lower=1e-6)
+    df["dist_km"] = pd.to_numeric(df["distwces"], errors="coerce").clip(lower=1e-6)
     df["log_dist"] = np.log(df["dist_km"].clip(lower=1.0))
 
     df["exporter"] = df["exp_ISO3"]

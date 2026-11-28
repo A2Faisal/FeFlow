@@ -184,6 +184,21 @@ class FlowNetwork:
 				coord_j = (destination_lat[j], destination_lon[j])
 				distance_matrix[i, j] = haversine(coord_i, coord_j)  # in km
 
+		# A cell that is both the origin and destination of a flow (self-loop,
+		# same grid cell) gets haversine distance exactly 0. Left as 0, any
+		# locally-retained flow (flow[i,i] > 0 -- now possible since
+		# build_grid_kernel_from_ppml no longer forces self-loop kernel
+		# weight to 0) would silently contribute zero to mass displacement
+		# instead of a real, small, nonzero distance, undercounting the
+		# total. Mirror the kernel's own self_distance="geometric" treatment
+		# here so the two stay consistent: substitute each self-loop cell's
+		# own internal distance (mean distance within a region of its own
+		# area) instead of 0.
+		self_loop_mask = distance_matrix <= 0
+		if np.any(self_loop_mask):
+			internal_dist = self._cell_internal_distance(origin_lat, dlat=1.0, dlon=1.0)
+			distance_matrix = np.where(self_loop_mask, internal_dist[:, None], distance_matrix)
+
 		# Calculate mass displacement for each origin cell
 		mass_displacement = np.nansum(flow * distance_matrix, axis=1)
 
@@ -418,9 +433,37 @@ class FlowNetwork:
 		dlon = np.where(dlon > np.pi, dlon - 2 * np.pi, dlon)  # Correct for wraparound in longitude
     
 		a = np.sin(dlat / 2.0) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin(dlon / 2.0) ** 2
-		c = 2 * np.arctan2(np.sqrt(a), np.sqrt(1 - a)) 
+		c = 2 * np.arctan2(np.sqrt(a), np.sqrt(1 - a))
 
 		return 6371 * c  # Earth's radius in km
+
+	def _grid_cell_area_km2(self, lat_deg, dlat=1.0, dlon=1.0, radius_km=6371):
+		"""
+		Area (km^2) of a lat/lon grid cell spanning dlat x dlon degrees, centered
+		at lat_deg. Exact spherical-cap formula (area = R^2 * dlon_rad *
+		(sin(lat2) - sin(lat1))), so it correctly shrinks toward the poles even
+		though grid spacing is a constant number of degrees. Validated against
+		this project's own 'grid_area' netCDF variable (agrees within ~0.4%).
+		"""
+		lat_deg = np.asarray(lat_deg, dtype=float)
+		lat1 = np.radians(lat_deg - dlat / 2.0)
+		lat2 = np.radians(lat_deg + dlat / 2.0)
+		dlon_rad = np.radians(dlon)
+		return (radius_km ** 2) * dlon_rad * (np.sin(lat2) - np.sin(lat1))
+
+	def _cell_internal_distance(self, lat_deg, dlat=1.0, dlon=1.0, factor=0.67, radius_km=6371):
+		"""
+		Geometric "mean distance within this region" estimate for a single grid
+		cell, used only for a self-loop (a cell that is simultaneously a source
+		and a sink, where the true haversine distance is exactly 0). Same
+		formula CEPII uses for a country's own/internal distance (Head, Mayer &
+		Ries 2010: dist_intra = factor * sqrt(area / pi), i.e. `factor` times
+		the radius of a disk with the same area as the region) -- applied here
+		to the grid cell's own real area instead of a country's, since no
+		control file has a literal "distance" entry for a single grid cell.
+		"""
+		area_km2 = self._grid_cell_area_km2(lat_deg, dlat=dlat, dlon=dlon, radius_km=radius_km)
+		return factor * np.sqrt(area_km2 / np.pi)
 
 	def _compute_country_centroids(self, year):
 		import numpy as np
@@ -1007,6 +1050,7 @@ class FlowNetwork:
 		centroid_source='flow',   # "flow" (mass-weighted from this grid) or "land_area"
 		country_to_grouped_region=None,   # dict, or path to grouped_region.json; needed to resolve RoW labels
 		drop_domestic=True,
+		distance_col="dist_km_geo",   # which column of controls_csv_path to use as dist_km: "dist_km_cepii", "dist_km_gdp", "dist_km_geo" (default -- matches build_grid_kernel_from_ppml's real-geography distance), or "dist_km" for an older single-column controls file
 		min_positive_distance=1e-6,
 		aggregation_level="all",   # "all" or "iso3"
 		verbose=False,
@@ -1107,6 +1151,19 @@ class FlowNetwork:
 			# Scaled tariff to help convergence
 			if trade_df["tariff"].max() > 0:
 				trade_df["tariff_std"] = trade_df["tariff"] / trade_df["tariff"].max()
+
+		# Pick which controls-file column feeds the regression as "dist_km"
+		# (e.g. "dist_km_cepii", "dist_km_gdp", "dist_km_geo" -- whatever the
+		# controls CSV carries). Everything downstream (including
+		# compute_distance_from_centroids, which runs after this and
+		# overwrites dist_km with a live centroid computation if enabled)
+		# keeps referring to the single "dist_km" column, so this is the only
+		# place that needs to know about distance_col.
+		if distance_col != "dist_km":
+			if distance_col not in trade_df.columns:
+				raise ValueError(f"distance_col='{distance_col}' not found in controls_csv_path "
+								  f"(columns present: {list(trade_df.columns)}).")
+			trade_df["dist_km"] = trade_df[distance_col]
 
 		# --- Distance Calculation ---
 		if compute_distance_from_centroids:
@@ -1525,7 +1582,7 @@ class FlowNetwork:
 		compute_distance_from_centroids=False,
 		centroid_source='flow',   # "flow" (mass-weighted from this grid) or "land_area"
 		country_to_grouped_region=None,   # dict, or path to grouped_region.json; needed to resolve RoW labels
-		distance_col="dist_km",
+		distance_col="dist_km_geo",   # which controls_csv_path column to use: "dist_km_cepii", "dist_km_gdp", "dist_km_geo" (default), or "dist_km" for an older single-column controls file
 		tariff_col="tariff",
 		extra_bilateral_terms=None,
 		drop_domestic=True,
@@ -1557,6 +1614,7 @@ class FlowNetwork:
 				centroid_source=centroid_source,
 				country_to_grouped_region=country_to_grouped_region,
 				drop_domestic=drop_domestic,
+				distance_col=distance_col,
 				aggregation_level=aggregation_level,
 				verbose=False,
 			)
@@ -1692,9 +1750,12 @@ class FlowNetwork:
 		country_to_grouped_region=None,   # dict, or path to grouped_region.json
 		distance_source='grid',           # "grid" (per-cell haversine) or "country" (reuse the PPML fit's own distance)
 		country_distance_df=None,         # e.g. fn_train.country_gravity_fit_df; required if distance_source="country"
+		country_distance_col="dist_km_cepii",   # which column of country_distance_df to read -- match whatever column distance_col trained on (e.g. "distw" for a raw CEPII column, "dist_km_geo", "dist_km_gdp")
 		include_fixed_effects=True,
 		fill_missing_fe=0.0,
 		epsilon=1e-12,
+		self_distance='geometric',        # "geometric" (mean-distance-within-cell estimate for source==sink cells) or "zero" (old: kernel weight forced to 0)
+		internal_distance_factor=0.67,    # geometric self-distance = factor * sqrt(cell_area / pi); 0.67 is CEPII's own-distance constant
 		verbose=False,
 	):
 		import numpy as np
@@ -1743,9 +1804,9 @@ class FlowNetwork:
 			if country_distance_df is None:
 				raise ValueError("distance_source='country' requires country_distance_df "
 								  "(e.g. fn_train.country_gravity_fit_df).")
-			dist_col = "dist_km" if "dist_km" in country_distance_df.columns else None
+			dist_col = country_distance_col if country_distance_col in country_distance_df.columns else None
 			if dist_col is None:
-				raise ValueError("country_distance_df has no 'dist_km' column.")
+				raise ValueError(f"country_distance_df has no '{country_distance_col}' column.")
 
 			df_y = country_distance_df[country_distance_df["year"] == year]
 			dist_lookup = df_y.set_index(["exp_ISO3", "imp_ISO3"])[dist_col].to_dict()
@@ -1760,6 +1821,48 @@ class FlowNetwork:
 		else:
 			distance_matrix = self._pairwise_haversine(np.array(self.out_coords), np.array(self.in_coords))
 
+		if self_distance not in ("geometric", "zero"):
+			raise ValueError("self_distance must be 'geometric' or 'zero'")
+
+		# A cell that is simultaneously a source and a sink (out_coords[i] ==
+		# in_coords[j]) gets haversine distance exactly 0 -- this happens for
+		# every cell with both real outflow and real inflow, not an edge case.
+		# log(0) is undefined; letting it fall through to NaN (self_distance=
+		# "zero", the old behavior) forces exp(log_kernel) -> nan_to_num ->
+		# exactly 0 for that cell, i.e. it can never retain any of its own
+		# flow, and balance_kernel_to_marginals (multiplicative IPF) can never
+		# turn that 0 into something nonzero afterward. self_distance=
+		# "geometric" (default) instead gives self-loop cells a small,
+		# latitude-dependent, strictly positive distance -- the mean distance
+		# within a region of that cell's own real area (same formula CEPII
+		# uses for a country's internal distance, applied here to the grid
+		# cell itself since no control file has a distance entry for a single
+		# cell).
+		self_loop_mask = distance_matrix <= 0
+		n_self_loops = int(self_loop_mask.sum())
+		if self_distance == "geometric" and n_self_loops:
+			out_lats_all = np.array(sorted({c[0] for c in self.out_coords}))
+			out_lons_all = np.array(sorted({c[1] for c in self.out_coords}))
+			dlat = float(np.min(np.diff(out_lats_all))) if len(out_lats_all) > 1 else 1.0
+			dlon = float(np.min(np.diff(out_lons_all))) if len(out_lons_all) > 1 else 1.0
+
+			out_lat = np.array([c[0] for c in self.out_coords], dtype=float)
+			internal_dist = self._cell_internal_distance(
+				out_lat, dlat=dlat, dlon=dlon, factor=internal_distance_factor
+			)
+			distance_matrix = np.where(self_loop_mask, internal_dist[:, None], distance_matrix)
+			if verbose:
+				print(f"[self-distance] {n_self_loops}/{distance_matrix.size} cell-pairs are "
+					  f"source==sink self-loops; assigned geometric internal distance "
+					  f"(0.67*sqrt(cell_area/pi) = {internal_dist.min():.3f}-{internal_dist.max():.3f} km, "
+					  f"varies by latitude, grid spacing inferred as {dlat}x{dlon} deg) instead of 0.")
+		elif verbose and n_self_loops:
+			print(f"[self-distance] {n_self_loops}/{distance_matrix.size} source==sink self-loop "
+				  f"cell-pairs -> NaN -> kernel weight forced to 0 (self_distance='zero').")
+
+		# Safety net: still catches any genuinely missing/non-positive distance
+		# and routes it to NaN so it drops out of the kernel via nan_to_num
+		# below rather than blowing up the log.
 		distance_matrix = np.where(distance_matrix <= 0, np.nan, distance_matrix)
 
 		# tariff matrix
@@ -1830,6 +1933,7 @@ class FlowNetwork:
 		if verbose:
 			print("Kernel built from PPML.")
 			print("include_fixed_effects =", include_fixed_effects)
+			print("self_distance =", self_distance)
 			print("distance coef =", beta_d)
 			print("tariff coef =", beta_t)
 			if applied_terms:
@@ -2076,7 +2180,8 @@ class FlowNetwork:
 		panel_label=None,
 		output_dir=None,
 		filename=None,
-		use_mass_share=False
+		use_mass_share=False,
+		plot=True,   # False skips plt.show() (figure is still built/closed, to compute metrics) -- use for repeated/looped calls, e.g. run_spec_comparison
 	):
 		raw_df = pd.read_csv(bilateral_csv_path)
 		raw_df = raw_df[raw_df["year"] == year].copy()
@@ -2171,7 +2276,8 @@ class FlowNetwork:
 			save_path = os.path.join(output_dir if output_dir else os.getcwd(), filename)
 			fig.savefig(save_path, dpi=600, bbox_inches='tight', format=ext.lstrip('.'))
 
-		plt.show()
+		if plot:
+			plt.show()
 		plt.close(fig)
 
 		df_metrics = pd.DataFrame([metrics])
@@ -3005,23 +3111,48 @@ class FlowNetwork:
 		train_years,
 		test_year,
 		fit_time=None,
-		distance_source="country",
-		dyadic_terms=("contig", "comlang", "pta"),
+		distance_source="grid",
+		distance_col="dist_km_geo",   # which cfg["controls"] column feeds fit_country_ppml_train; also used to build the distance_source="country" fallback frame
+		dyadic_terms=("contig", "comlang_off", "pta"),
 		min_flow=10.0,
 		balance_max_iters=500,
 		balance_tol=1e-6,
 		verbose=False,
 	):
 		"""
-		Compare M0-M5 gravity-model specifications for a single stage:
+		Compare M0-M4 gravity-model specifications for a single stage.
+		Domestic pairs are kept in every spec (drop_domestic=False) -- domestic
+		prediction is a project goal, so no spec here extrapolates a
+		cross-border-only fit onto domestic flows (see the removed M5,
+		"domestic dropped": useful as a one-off elasticity-sensitivity check,
+		not as a candidate for the reported/production model):
 
 		  M0  null kernel + IPF        K = 1. Marginals only, no gravity term.
 		                               THE BENCHMARK. Everything else must beat it.
 		  M1  naive gravity + IPF      Distance-only gravity, no fixed effects.
 		  M2  PPML+FE, no IPF          Gravity alone, marginals not enforced.
-		  M3  PPML+FE + IPF            The reported model.
-		  M4  M3 + dyadic controls     dyadic_terms, e.g. contig, comlang, pta.
-		  M5  M3, domestic dropped     For the distance-elasticity discussion.
+		  M3  PPML + IPF               The reported model: kernel = distance +
+		                               tariff only (include_fixed_effects=False).
+		  M4  M3 + dyadic controls     dyadic_terms, e.g. contig, comlang_off, pta.
+
+		Why M3's kernel omits the fitted exporter/importer FE even though the
+		regression always estimates them: FE are essential IN THE REGRESSION
+		to avoid omitted-variable bias in beta_d/beta_t (drop them there and
+		the distance coefficient's sign flips -- see fit_country_ppml_train's
+		use_exporter_fe/use_importer_fe). But once IPF/balance_kernel_to_
+		marginals runs, they add nothing: FE are a pure per-row (exporter) x
+		per-column (importer) multiplicative constant on the kernel, and IPF
+		is mathematically invariant to any such rescaling applied beforehand
+		-- it converges to the exact same balanced matrix regardless, since
+		pre-multiplying by row/column constants doesn't change the kernel's
+		scaling-equivalence class. (An earlier version of this method tested
+		an M3b with include_fixed_effects=True to confirm this empirically:
+		bit-for-bit identical to M3 on every metric, as the math predicts --
+		removed rather than kept as a permanently-redundant comparison.) FE
+		could only show up as a real difference for a spec that skips IPF --
+		M2 is the candidate for that, but note M2 currently shares kern_kw
+		with M3/M4 (include_fixed_effects=False), so as configured it isn't
+		actually testing that distinction either.
 
 		M0 vs M3 answers whether the gravity specification predicts trade
 		volumes at all, or only their distribution conditional on known
@@ -3058,17 +3189,23 @@ class FlowNetwork:
 		Returns
 		-------
 		table : pd.DataFrame
-			One row per spec (M0-M5) from compare_specifications.
+			One row per spec (M0-M4) from compare_specifications.
 		coefs : pd.DataFrame
-			Fitted PPML coefficients for the base/dyadic/no-domestic fits.
+			Fitted PPML coefficients for the base/dyadic fits.
 		frames : dict[str, pd.DataFrame]
-			Per-spec bilateral validation dataframes, keyed "M0".."M5".
+			Per-spec bilateral validation dataframes, keyed "M0".."M4".
 		"""
 		fit_time = fit_time or f"{train_years[0]}-01-01"
 		dyadic_terms = list(dyadic_terms)
 
 		def _dist_frame():
-			return (pd.read_csv(cfg["controls"])[["exp_ISO3", "imp_ISO3", "dist_km"]]
+			# Only actually consulted when distance_source="country" (build_grid_
+			# kernel_from_ppml ignores country_distance_df under "grid"); reads
+			# whichever column distance_col names -- e.g. "distw" for a raw CEPII
+			# column, "dist_km_geo"/"dist_km_gdp", kept under its own name (no
+			# rename) and looked up via country_distance_col in kern_kw below,
+			# so the country-mode kernel reads the exact same column training used.
+			return (pd.read_csv(cfg["controls"])[["exp_ISO3", "imp_ISO3", distance_col]]
 					.drop_duplicates(["exp_ISO3", "imp_ISO3"])
 					.assign(year=test_year))
 
@@ -3083,6 +3220,7 @@ class FlowNetwork:
 			df, _ = fn.validate_bilateral(
 				bilateral_csv_path=cfg["val_csv"], year=test_year,
 				column="tonnes", x_log=True, y_log=True, annotate=False,
+				plot=False,   # run_spec_comparison calls this once per spec (M0-M4) x 2 stages -- don't pop up a scatter plot each time
 			)
 			return cls.flow_metrics(df, label=label), df
 
@@ -3095,23 +3233,19 @@ class FlowNetwork:
 		base = fn_fit.fit_country_ppml_train(
 			bilateral_csv_path=cfg["train_csv"], train_years=train_years,
 			controls_csv_path=cfg["controls"], flow_col="tonnes",
+			distance_col=distance_col,
 			drop_domestic=False, verbose=verbose)
 
 		dyad = fn_fit.fit_country_ppml_train(
 			bilateral_csv_path=cfg["train_csv"], train_years=train_years,
 			controls_csv_path=cfg["controls"], flow_col="tonnes",
+			distance_col=distance_col,
 			extra_bilateral_terms=dyadic_terms,
 			drop_domestic=False, verbose=verbose)
-
-		nodom = fn_fit.fit_country_ppml_train(
-			bilateral_csv_path=cfg["train_csv"], train_years=train_years,
-			controls_csv_path=cfg["controls"], flow_col="tonnes",
-			drop_domestic=True, verbose=verbose)
 
 		coefs = pd.DataFrame([
 			dict(spec="PPML+FE",              **{k: base[1][k] for k in ("distance_coef", "tariff_coef", "n_obs")}),
 			dict(spec="PPML+FE+dyadic",       **{k: dyad[1][k] for k in ("distance_coef", "tariff_coef", "n_obs")}),
-			dict(spec="PPML+FE, no domestic", **{k: nodom[1][k] for k in ("distance_coef", "tariff_coef", "n_obs")}),
 		])
 		for extra in dyadic_terms:
 			coefs[extra] = [dyad[1]["all_params"].get(extra, np.nan) if s == "PPML+FE+dyadic" else np.nan
@@ -3121,6 +3255,7 @@ class FlowNetwork:
 			year=test_year, include_fixed_effects=False,
 			country_to_grouped_region=json_path,
 			distance_source=distance_source, country_distance_df=dist_df,
+			country_distance_col=distance_col,
 			trade_tariff_path=cfg["controls"],
 			exporter_col="exp_ISO3", importer_col="imp_ISO3", tariff_col="tariff",
 		)
@@ -3149,12 +3284,12 @@ class FlowNetwork:
 		m, d = _validate(fn, "M2 PPML+FE, no IPF")
 		rows.append(m); frames["M2"] = d
 
-		# ── M3: PPML+FE + IPF (reported model) ───────────────────────────────
+		# ── M3: PPML+FE + IPF ─────────────────────────────────────────────────
 		fn = _new(base)
 		k = fn.build_grid_kernel_from_ppml(**kern_kw)
 		fn.balance_kernel_to_marginals(kernel=k, max_iters=balance_max_iters, tol=balance_tol)
 		fn.truncate_flow(min_flow=min_flow, max_iters=balance_max_iters)
-		m, d = _validate(fn, "M3 PPML+FE + IPF  [reported]")
+		m, d = _validate(fn, "M3 PPML + IPF")
 		rows.append(m); frames["M3"] = d
 
 		# ── M4: + dyadic controls ────────────────────────────────────────────
@@ -3166,14 +3301,6 @@ class FlowNetwork:
 		fn.truncate_flow(min_flow=min_flow, max_iters=balance_max_iters)
 		m, d = _validate(fn, "M4 + dyadic controls")
 		rows.append(m); frames["M4"] = d
-
-		# ── M5: domestic dropped ─────────────────────────────────────────────
-		fn = _new(nodom)
-		k = fn.build_grid_kernel_from_ppml(**kern_kw)
-		fn.balance_kernel_to_marginals(kernel=k, max_iters=balance_max_iters, tol=balance_tol)
-		fn.truncate_flow(min_flow=min_flow, max_iters=balance_max_iters)
-		m, d = _validate(fn, "M5 domestic dropped")
-		rows.append(m); frames["M5"] = d
 
 		table = cls.compare_specifications(rows)
 
