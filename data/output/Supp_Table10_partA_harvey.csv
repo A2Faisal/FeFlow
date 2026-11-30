@@ -1,5 +1,0 @@
-flow,model_Mt_Fe,harvey_Mt_Fe,basis,difference_pct
-Crude steel (liquid steel),1835.2409977844798,1820.7,"IMAGE input, 2020 against a five-year mean",0.7986487496281391
-Iron mined,1231.7538900273644,1220.5,calibration target of the recovery rate,0.9220721038397661
-Iron entering use,1494.1383704157377,1482.3,"by construction, FAB_YIELD times crude steel",0.7986487496281169
-End-of-life arisings,514.2458330794655,486.5,"not used in any calibration, Harvey value is a residual",5.703151712120347

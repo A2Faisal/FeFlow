@@ -1,5 +1,0 @@
-,crude_Fe p5,crude_Fe p50,crude_Fe p95,crude_Fe grid min,crude_Fe grid max,ore_Fe_required p5,ore_Fe_required p50,ore_Fe_required p95,ore_Fe_required grid min,ore_Fe_required grid max,scrap_supply_Fe p5,scrap_supply_Fe p50,scrap_supply_Fe p95,scrap_supply_Fe grid min,scrap_supply_Fe grid max,inflow_Fe p5,inflow_Fe p50,inflow_Fe p95,inflow_Fe grid min,inflow_Fe grid max,eol_Fe p5,eol_Fe p50,eol_Fe p95,eol_Fe grid min,eol_Fe grid max
-SSP1,120.1,133.7,147.2,117.8,148.9,56.3,64.3,73.4,54.6,78.5,63.3,69.3,75.6,59.9,77.0,97.8,108.9,119.9,95.9,121.2,75.7,84.0,90.9,71.4,92.7
-SSP2,178.6,204.3,229.7,174.3,232.8,96.4,114.3,132.1,93.2,136.9,82.0,90.2,98.5,77.7,100.3,145.4,166.3,187.0,141.9,189.5,89.9,98.1,105.6,85.2,107.2
-SSP3,140.8,159.4,177.8,137.7,180.0,77.0,86.9,97.0,75.3,101.0,69.6,75.9,83.1,65.6,84.7,114.7,129.8,144.7,112.1,146.5,79.5,87.6,94.6,75.2,96.2
-SSP5,187.6,214.1,240.4,183.2,243.6,101.5,120.0,138.3,98.0,143.2,85.8,94.4,103.0,81.4,104.8,152.8,174.3,195.7,149.1,198.3,93.9,102.4,110.3,89.0,112.0

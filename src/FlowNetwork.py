@@ -1033,7 +1033,7 @@ class FlowNetwork:
 
 		return np.column_stack([x, y])
 	
-	## New modification
+	## Country-level gravity data
 
 	def prepare_country_gravity_data(
 		self,
@@ -1668,7 +1668,7 @@ class FlowNetwork:
 		gme_model.estimate()
 		results = gme_model.results_dict['all']
 
-		# Diagnostic only — check once, then remove:
+		# Print the first 20 GME parameter names
 		print("GME param names (first 20):")
 		for k in results.params.index[:20]:
 			print(" ", k)
@@ -3042,7 +3042,7 @@ class FlowNetwork:
 		# mass-weighted log-space error: the honest weighted analogue of MALE
 		out["MALE_massweighted"] = float(np.sum(w * abs_log_err))
 
-		# level-space weighted R2, reproducing validate_group_baci exactly
+		# level-space weighted R2, weights proportional to observed flow
 		y_bar = np.average(y_true, weights=w)
 		denom = np.sum(w * (y_true - y_bar) ** 2)
 		out["mass_weighted_R2"] = float(
@@ -3121,16 +3121,13 @@ class FlowNetwork:
 	):
 		"""
 		Compare M0-M4 gravity-model specifications for a single stage.
-		Domestic pairs are kept in every spec (drop_domestic=False) -- domestic
-		prediction is a project goal, so no spec here extrapolates a
-		cross-border-only fit onto domestic flows (see the removed M5,
-		"domestic dropped": useful as a one-off elasticity-sensitivity check,
-		not as a candidate for the reported/production model):
+		Domestic pairs are kept in every spec (drop_domestic=False) because
+		domestic prediction is a project goal:
 
 		  M0  null kernel + IPF        K = 1. Marginals only, no gravity term.
 		                               THE BENCHMARK. Everything else must beat it.
 		  M1  naive gravity + IPF      Distance-only gravity, no fixed effects.
-		  M2  PPML+FE, no IPF          Gravity alone, marginals not enforced.
+		  M2  PPML, no IPF             Distance + tariff kernel, marginals not enforced.
 		  M3  PPML + IPF               The reported model: kernel = distance +
 		                               tariff only (include_fixed_effects=False).
 		  M4  M3 + dyadic controls     dyadic_terms, e.g. contig, comlang_off, pta.
@@ -3145,14 +3142,7 @@ class FlowNetwork:
 		is mathematically invariant to any such rescaling applied beforehand
 		-- it converges to the exact same balanced matrix regardless, since
 		pre-multiplying by row/column constants doesn't change the kernel's
-		scaling-equivalence class. (An earlier version of this method tested
-		an M3b with include_fixed_effects=True to confirm this empirically:
-		bit-for-bit identical to M3 on every metric, as the math predicts --
-		removed rather than kept as a permanently-redundant comparison.) FE
-		could only show up as a real difference for a spec that skips IPF --
-		M2 is the candidate for that, but note M2 currently shares kern_kw
-		with M3/M4 (include_fixed_effects=False), so as configured it isn't
-		actually testing that distinction either.
+		scaling-equivalence class.
 
 		M0 vs M3 answers whether the gravity specification predicts trade
 		volumes at all, or only their distribution conditional on known

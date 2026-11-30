@@ -4,8 +4,11 @@ __pycache__/
 ~$*
 .ipynb_checkpoints/
 /data/raw/
-/data/plot/
+# Merged iron ore table in data/output. The copy in demo/data stays, Demo 1 reads it
+/data/output/iron_ore_merged.csv
+# Every CSV with MISO2 in its name, in any folder
+*[Mm][Ii][Ss][Oo]2*.csv
 *.zip
 *.gdb/
 /data/output/cepii_iron_tariffs*.csv
-/data/netcdf/gravity_model_output_s2_2016.nc
+/data/netcdf/gravity_model_output*.nc
