@@ -86,4 +86,4 @@ MPLBACKEND=Agg python iron_demo.py
 The figures are still saved. A full run without windows took about 3 minutes on macOS with Python 3.11.
 
 ## Contact
-For questions or inquiries about this project, please contact [abdullah-al.faisal@mail.mcgill.ca](mailto:abdullah-al.faisal@mail.mcgill.ca) or [maxwell.kaye@mail.mcgill.ca](mailto:maxwell.kaye@mail.mcgill.ca).
+For questions or inquiries about this project, please contact [abdullah-al.faisal@mail.mcgill.ca](mailto:abdullah-al.faisal@mail.mcgill.ca).
