@@ -1,4 +1,4 @@
-# The Global Flows of Iron from Lithosphere to Technosphere
+# The Global Fluxes of Iron from Lithosphere to Technosphere
 
 This repository contains the data, source code, Jupyter notebooks, and outputs used in our study on global iron flows from extraction to in-use stocks. It provides all materials needed to reproduce the analyses and visualizations presented in the manuscript.
 
